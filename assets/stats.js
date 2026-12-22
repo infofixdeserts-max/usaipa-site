@@ -36,7 +36,7 @@
 
   Promise.all([
     series(days.map(function (d) { return 'd-' + d; })),
-    series(days.map(function (d) { return 'u-' + d; })),
+    Promise.resolve([]),
     series((PAGES || []).map(function (p) { return p.key; }))
   ]).then(function (res) {
     var daily = res[0].map(function (r) { return { day: r.key.slice(2), value: r.value }; }).reverse();
@@ -48,7 +48,7 @@
     document.getElementById('c-today').textContent = sum(1).toLocaleString();
     document.getElementById('c-7').textContent = sum(7).toLocaleString();
     document.getElementById('c-14').textContent = sum(14).toLocaleString();
-    document.getElementById('c-u').textContent = uniq.toLocaleString();
+    
 
     var max = Math.max.apply(null, daily.map(function (d) { return d.value; }).concat([1]));
     var tb = document.getElementById('daily');
